@@ -24,3 +24,21 @@ test("tin không có marker giữ nguyên", () => {
 test("không phân biệt hoa thường, bỏ marker rỗng", () => {
   assert.equal(sendImagesSangMarkdown("[sendimages: ]\nChào"), "\nChào");
 });
+
+const { tachAnh } = await import("../send-images.ts");
+
+test("tachAnh: lấy ảnh ra, chữ còn lại sạch marker", () => {
+  const r = tachAnh("[SENDIMAGES: https://a.vn/1.jpg, https://a.vn/2.jpg]\n\nDạ, có ạ.");
+  assert.deepEqual(r.anh, ["https://a.vn/1.jpg", "https://a.vn/2.jpg"]);
+  assert.equal(r.chu, "Dạ, có ạ.");
+});
+
+test("tachAnh: giấu marker còn dở lúc đang stream", () => {
+  const r = tachAnh("[SENDIMAGES: https://a.vn/1.jp");
+  assert.deepEqual(r.anh, []);
+  assert.equal(r.chu, "");
+});
+
+test("tachAnh: bỏ URL không phải http(s)", () => {
+  assert.deepEqual(tachAnh("[SENDIMAGES: javascript:alert(1)]x").anh, []);
+});

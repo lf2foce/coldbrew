@@ -73,6 +73,8 @@ jobs:
             accent: "#1E7A46"
             enable_deal_revenue: ""
             enable_insight_report: ""
+            # Gợi ý câu hỏi trên trang chat thử (ngăn bằng |).
+            chat_suggestions: "Bệnh viện có khám thứ Bảy không?|Cho mình xem phòng VIP và phòng sinh|Khám bảo hiểm y tế có cần giấy chuyển tuyến không?|Làm sao để đặt lịch khám?"
             hook_secret: DOKPLOY_DEPLOY_HOOK_DKNA
     env:
       IMAGE: ghcr.io/lf2foce/coldbrew-${{ matrix.brand }}
@@ -110,6 +112,8 @@ jobs:
             NEXT_PUBLIC_PHIN_SDK_URL=https://phenau.com/phin.js
             NEXT_PUBLIC_ENABLE_DEAL_REVENUE=${{ matrix.enable_deal_revenue }}
             NEXT_PUBLIC_ENABLE_INSIGHT_REPORT=${{ matrix.enable_insight_report }}
+            NEXT_PUBLIC_PUBLIC_CHAT=${{ matrix.public_chat }}
+            NEXT_PUBLIC_CHAT_SUGGESTIONS=${{ matrix.chat_suggestions }}
             GIT_SHA=${{ github.sha }}
           cache-from: type=gha,scope=coldbrew-${{ matrix.brand }}
           cache-to: type=gha,scope=coldbrew-${{ matrix.brand }},mode=max

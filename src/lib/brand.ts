@@ -36,3 +36,13 @@ export const ENABLE_CITATIONS = process.env.NEXT_PUBLIC_ENABLE_CITATIONS === "1"
 // TENANT_ID đã bỏ: workspace nay lấy TỪ API KEY ở phía server, client không khai
 // nữa. Nhờ vậy cũng hết được cái bẫy cũ — dán nhầm id của DB dev lên production
 // thì hộp thư trống trơn mà không báo lỗi gì.
+
+/** Trang chủ là trang chat thử công khai giả lập khung chat Zalo (không đăng nhập); hộp thư và quản trị ở /admin.
+ * Mặc định BẬT cho mọi brand. Đặt NEXT_PUBLIC_PUBLIC_CHAT=0 để tắt (trang gốc đá thẳng sang hộp thư). */
+export const PUBLIC_CHAT = process.env.NEXT_PUBLIC_PUBLIC_CHAT !== "0";
+
+/** Câu hỏi gợi ý trên trang chat thử, ngăn bằng dấu "|". Để trống = không hiện gợi ý. */
+export const CHAT_SUGGESTIONS = (process.env.NEXT_PUBLIC_CHAT_SUGGESTIONS || "")
+  .split("|")
+  .map((x) => x.trim())
+  .filter(Boolean);

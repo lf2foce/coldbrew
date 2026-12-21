@@ -32,6 +32,8 @@ pnpm dev                       # http://localhost:3005
 | `NEXT_PUBLIC_PHIN_SDK_URL` | không | SDK analytics public, mặc định `https://phenau.com/phin.js` |
 | `NEXT_PUBLIC_BRAND_NAME` | ✅ | Tên hiện trên tab + màn đăng nhập |
 | `NEXT_PUBLIC_BRAND_ACCENT` | | Màu nhấn, mặc định `#1F4470` |
+| `NEXT_PUBLIC_PUBLIC_CHAT` | không | Mặc định BẬT mọi brand: trang chủ `/` là chat thử CÔNG KHAI giả lập Zalo (không đăng nhập, mỗi trình duyệt 20 tin/ngày, cần `PHENAU_API_KEY`), hộp thư và quản trị ở `/admin`. Đặt `0` ⇒ `/` đá thẳng sang hộp thư |
+| `NEXT_PUBLIC_CHAT_SUGGESTIONS` | không | Câu hỏi gợi ý trên trang chat thử, ngăn bằng `\|`. Trống = không hiện gợi ý |
 | `NEXT_PUBLIC_ENABLE_CITATIONS` | không | Bật `1` để hiện nguồn trích dẫn [1][2] và danh sách tệp; mặc định `0` (TẮT, sạch chữ như Facebook/Zalo) |
 
 > **Không cần cấu hình URL nào.** Mọi route server ghép đường qua `lib/backend.ts`:
