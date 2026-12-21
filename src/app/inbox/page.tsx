@@ -26,6 +26,7 @@ import { ReplyModeChip, ReplyModeSheet } from "@/components/reply-mode-sheet";
 import { Rail, type RailTab } from "@/components/rail";
 import { dungBanPhimMo } from "@/lib/ban-phim";
 import { Composer } from "@/components/composer";
+import { BookingsPanel } from "./bookings-panel";
 import { TicketsPanel } from "./tickets-panel";
 import { TestPanel } from "./test-panel";
 import { QualityPanel } from "./quality-panel";
@@ -835,7 +836,9 @@ export default function InboxPage() {
 
         {/* ══ Khung phải: Công việc hoặc Hội thoại ══ */}
         <section className={`${tab !== "chat" || activeId ? "flex" : "hidden md:flex"} min-w-0 flex-1 flex-col`}>
-          {tab === "task" ? (
+          {tab === "bookings" ? (
+            <BookingsPanel onOpen={(id) => { setTab("chat"); void openConv(id); }} />
+          ) : tab === "task" ? (
             <TicketsPanel
               onOpenConversation={(id) => {
                 setTab("chat");

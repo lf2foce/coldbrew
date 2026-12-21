@@ -75,3 +75,10 @@ test("mọi đường mở đều có trong bảng README", () => {
   assert.deepEqual(thieu, [], "đường mở trong proxy nhưng chưa ghi vào bảng README");
   assert.equal(ALLOWLIST.length, ALLOWLIST_LEN);
 });
+
+test("Lịch khám chỉ cho đọc danh sách", () => {
+  const path = "/v1/agents/xyz/medical-bookings";
+  assert.ok(khop("GET", path));
+  for (const method of ["POST", "PUT", "PATCH", "DELETE"]) assert.ok(!khop(method, path));
+  assert.ok(!khop("GET", path + "/123"));
+});

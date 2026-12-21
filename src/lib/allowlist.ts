@@ -26,6 +26,7 @@ export const ALLOWLIST: [string, string][] = [
   ["POST",  "/v1/conversations/:conv/drafts/:draft/dismiss"],
   ["POST",  "/v1/conversations/:conv/drafts/:draft/edit-and-send"],
   // ── Yêu cầu khách ─────────────────────────────────────────────────────────
+  ["GET",   "/v1/agents/:agent/medical-bookings"],
   ["GET",   "/v1/agents/:agent/tickets"],
   ["PATCH", "/v1/agents/:agent/tickets/:ticket"],
   // ── Quản lý thông tin ─────────────────────────────────────────────────────

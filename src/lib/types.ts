@@ -314,6 +314,7 @@ export const NHAN_QUYEN: Record<string, string> = {
   "inbox:reply_mode": "Đổi nấc trả lời của hội thoại",
   "drafts:read": "Xem nháp trợ lý",
   "drafts:approve": "Duyệt / sửa nháp",
+  "medical_bookings:read": "Xem lịch khám",
   "tickets:read": "Xem yêu cầu khách",
   "tickets:write": "Đổi trạng thái yêu cầu",
   "quality:read": "Xem chất lượng trợ lý",

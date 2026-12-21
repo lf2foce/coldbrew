@@ -19,7 +19,7 @@
 
 import { ENABLE_INSIGHT_REPORT } from "@/lib/brand";
 
-export type RailTab = "chat" | "task" | "quality" | "report" | "test" | "settings";
+export type RailTab = "chat" | "bookings" | "task" | "quality" | "report" | "test" | "settings";
 
 type Muc = { key: RailTab; label: string; nhan: string; icon: React.ReactNode };
 
@@ -46,6 +46,17 @@ const TOP_ITEMS: Muc[] = [
       </svg>
     ),
   },
+  ...(process.env.NEXT_PUBLIC_CHAT_PANELS === "dkna" ? [{
+    key: "bookings" as RailTab,
+    label: "Lịch khám",
+    nhan: "Lịch khám",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-[21px] w-[21px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M7 3v4m10-4v4M3 10h18m-12 5h6m-3-3v6" />
+      </svg>
+    ),
+  }] : []),
   {
     key: "quality",
     label: "Quản lý thông tin",

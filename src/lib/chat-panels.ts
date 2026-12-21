@@ -21,9 +21,6 @@ export type ChatPanels = {
   chuyenKhoa: { ten: string; hoi: string }[];
   tiep: LuatTiep[];
   macDinh: string[];
-  /** Định hướng cho model sinh gợi ý (chat_suggestions): nên hỏi về gì, tránh gì. */
-  dinhHuong?: string;
-  tenAgent?: string;
   /** Logo làm ảnh đại diện trợ lý (tệp trong public/). Trống = biểu tượng chat chung. */
   logo?: string;
 };
@@ -101,13 +98,7 @@ const DKNA: ChatPanels = {
     { tu: ["khoa", "chuyên khoa", "khám nội", "tai mũi họng", "răng", "mắt", "cơ xương khớp", "tim mạch", "hô hấp"], goi: ["Làm sao để đặt lịch khám?", "Bệnh viện có khám thứ Bảy không?", "Khám bảo hiểm y tế có cần giấy chuyển tuyến không?"] },
   ],
   macDinh: ["Làm sao để đặt lịch khám?", "Bệnh viện có khám thứ Bảy không?", "Khám bảo hiểm y tế có cần giấy chuyển tuyến không?"],
-  tenAgent: "Trợ lý chăm sóc khách hàng của Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2",
   logo: "/dkna-logo.png",
-  dinhHuong: `Trợ lý chăm sóc khách hàng của bệnh viện, chỉ trả lời thông tin chung.
-Gợi ý câu hỏi về: giờ khám, khám bảo hiểm y tế, giấy tờ cần mang, đặt lịch khám, tổng đài, chuyên khoa và phòng khám, phòng bệnh, thai sản, trang thiết bị.
-Có thể gợi ý "Cho mình xem ..." để xem ảnh phòng bệnh, khu khám, thiết bị.
-Không gợi ý câu hỏi về giá cụ thể, chẩn đoán, thuốc, kết quả xét nghiệm hay so sánh với bệnh viện khác.
-Mỗi câu khai thác một ý khác nhau, chưa được giải đáp trong hội thoại. Không dùng câu xã giao hay cảm ơn.`,
 };
 
 const TAT_CA: Record<string, ChatPanels> = { dkna: DKNA };
