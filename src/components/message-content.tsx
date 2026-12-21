@@ -5,6 +5,7 @@ import { useState } from "react";
 import { TheNguon } from "./the-nguon";
 
 import { ENABLE_CITATIONS } from "@/lib/brand";
+import { sendImagesSangMarkdown } from "@/lib/send-images";
 import {
   catLatTrichDan,
   gomNguonTheoTep,
@@ -116,6 +117,8 @@ export function MessageContent({
     setDangXem({ nguon, soHien, x: r.left + r.width / 2, y: r.top - 8 });
   };
 
+  // Dòng [SENDIMAGES: …] của backend → ảnh markdown, để màn chat thử hiện ảnh thay vì URL.
+  const noiDung = sendImagesSangMarkdown(content);
   const phan: React.ReactNode[] = [];
   let cuoi = 0;
   let m: RegExpExecArray | null;
@@ -135,12 +138,12 @@ export function MessageContent({
     }
   };
 
-  while ((m = ANH.exec(content)) !== null) {
-    day(content.slice(cuoi, m.index), `t${m.index}`);
+  while ((m = ANH.exec(noiDung)) !== null) {
+    day(noiDung.slice(cuoi, m.index), `t${m.index}`);
     phan.push(<AnhTin key={`i${m.index}`} src={m[2]} alt={m[1]} />);
     cuoi = m.index + m[0].length;
   }
-  day(content.slice(cuoi), "t-cuoi");
+  day(noiDung.slice(cuoi), "t-cuoi");
 
   // Danh sách nguồn: chỉ hiển thị khi tính năng trích dẫn được bật (ENABLE_CITATIONS).
   // Mặc định tắt để giao diện sạch như Facebook/Zalo, không hiện thanh nguồn ở đáy.
