@@ -26,7 +26,7 @@ const DKNA: ChatPanels = {
   nhom: [
     {
       ten: "Đặt lịch & liên hệ",
-      cau: ["Làm sao để đặt lịch khám?", "Số tổng đài của bệnh viện là gì?", "Tổng đài làm việc giờ nào?", "Địa chỉ bệnh viện ở đâu?"],
+      cau: ["Làm sao để đặt lịch khám?", "Tôi muốn đặt lịch khám vào ngày mai.", "Số tổng đài của bệnh viện là gì?", "Tổng đài làm việc giờ nào?", "Địa chỉ bệnh viện ở đâu?"],
     },
     {
       ten: "Giờ khám & bảo hiểm y tế",
