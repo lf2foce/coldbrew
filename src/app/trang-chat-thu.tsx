@@ -112,7 +112,10 @@ function AvatarBot({ kichThuoc }: { kichThuoc: number }) {
 }
 
 export function TrangChatThu() {
-  const [tin, setTin] = useState<Tin[]>([]);
+  // Lời chào chỉ hiện trên giao diện, không đưa vào lịch sử gửi sang Phê Nâu.
+  const [tin, setTin] = useState<Tin[]>(() => CHAT_PANELS?.loiChao
+    ? [{ id: 0, vai: "bot", chu: CHAT_PANELS.loiChao, anh: [], gio: "" }]
+    : []);
   const [nhap, setNhap] = useState("");
   const [ban, setBan] = useState(false);
   const [loi, setLoi] = useState("");
@@ -125,6 +128,10 @@ export function TrangChatThu() {
 
   useEffect(() => {
     thietBi.current = layMaThietBi();
+    if (CHAT_PANELS?.loiChao) {
+      const gio = gioPhut();
+      setTin((ds) => ds.map((m) => m.id === 0 ? { ...m, gio } : m));
+    }
   }, []);
   useEffect(() => {
     const k = khung.current;
