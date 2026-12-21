@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 
 import { BRAND, CHAT_SUGGESTIONS } from "@/lib/brand";
+import { CHAT_PANELS, goiYTiep } from "@/lib/chat-panels";
 import { tachAnh } from "@/lib/send-images";
 
 /**
@@ -97,9 +98,15 @@ const ICON_CHAT = (r: number) => (
 );
 
 function AvatarBot({ kichThuoc }: { kichThuoc: number }) {
+  const logo = CHAT_PANELS?.logo;
   return (
-    <div style={{ width: kichThuoc, height: kichThuoc, borderRadius: "50%", background: "#fff", color: BRAND.accent, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }} aria-hidden>
-      {ICON_CHAT(Math.round(kichThuoc * 0.5))}
+    <div style={{ width: kichThuoc, height: kichThuoc, borderRadius: "50%", background: "#fff", color: BRAND.accent, display: "flex", alignItems: "center", justifyContent: "center", flex: "none", overflow: "hidden" }} aria-hidden>
+      {logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={logo} alt="" style={{ width: "66%", height: "66%", objectFit: "contain" }} />
+      ) : (
+        ICON_CHAT(Math.round(kichThuoc * 0.5))
+      )}
     </div>
   );
 }
@@ -109,6 +116,8 @@ export function TrangChatThu() {
   const [nhap, setNhap] = useState("");
   const [ban, setBan] = useState(false);
   const [loi, setLoi] = useState("");
+  const [goiY, setGoiY] = useState<string[]>([]);
+  const lichSu = useRef<{ from_me: boolean; text: string }[]>([]);
   const convId = useRef("");
   const thietBi = useRef("");
   const khung = useRef<HTMLElement>(null);
@@ -122,12 +131,35 @@ export function TrangChatThu() {
     if (k) k.scrollTop = k.scrollHeight;
   }, [tin.length, ban]);
 
+  // Gợi ý câu hỏi tiếp như Zalo OA: ưu tiên model (route goi-y), lỗi thì rơi về luật từ khoá của brand.
+  const layGoiY = useCallback(async (hoi: string, tra: string) => {
+    if (!CHAT_PANELS) return;
+    let g: string[] = [];
+    try {
+      const res = await fetch("/api/public-chat/goi-y", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ turns: lichSu.current.slice(-6), device_id: thietBi.current || layMaThietBi() }),
+      });
+      if (res.ok) g = ((await res.json()) as { suggestions?: string[] }).suggestions ?? [];
+    } catch {
+      /* mạng lỗi: dùng luật từ khoá */
+    }
+    if (!g.length) {
+      const daHoi = lichSu.current.filter((t) => t.from_me).map((t) => t.text);
+      g = goiYTiep(CHAT_PANELS, hoi, tra, daHoi);
+    }
+    setGoiY(g.slice(0, 3));
+  }, []);
+
   const gui = useCallback(
     async (noiDung: string) => {
       const chu = noiDung.trim().slice(0, MAX);
       if (!chu || ban) return;
       setNhap("");
       setLoi("");
+      setGoiY([]);
+      lichSu.current.push({ from_me: true, text: chu });
       setBan(true);
       const idMe = demId.current++;
       const idBot = demId.current++;
@@ -175,6 +207,8 @@ export function TrangChatThu() {
         }
         if (!acc.trim()) throw new Error("Trợ lý chưa trả lời được, Quý khách vui lòng hỏi lại.");
         setTin((p) => p.map((m) => (m.id === idBot ? { ...m, gio: gioPhut() } : m)));
+        lichSu.current.push({ from_me: false, text: tachAnh(acc).chu });
+        void layGoiY(chu, tachAnh(acc).chu);
       } catch (e) {
         // Bỏ bong bóng rỗng, báo lỗi thành dòng đỏ ở giữa như bản UN Women.
         setTin((p) => p.filter((m) => m.id !== idBot));
@@ -183,20 +217,53 @@ export function TrangChatThu() {
         setBan(false);
       }
     },
-    [ban],
+    [ban, layGoiY],
   );
 
   const conLai = MAX - nhap.length;
-  const gopY = CHAT_SUGGESTIONS.slice(0, 3);
+  const gopY = (CHAT_PANELS?.menu ?? CHAT_SUGGESTIONS).slice(0, 3);
+  const idBotCuoi = [...tin].reverse().find((m) => m.vai === "bot")?.id;
 
   return (
-    <div style={{ height: "100dvh", background: "#cfd8e3", display: "flex", justifyContent: "center", font: '17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif', color: "#0f1a2a" }}>
+    <div className={CHAT_PANELS ? "cb-co-khoi" : undefined} style={{ height: "100dvh", background: "#cfd8e3", display: "flex", justifyContent: "center", font: '17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif', color: "#0f1a2a" }}>
       <style>{`@keyframes cb-bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .cb-dot{width:8px;height:8px;border-radius:50%;background:#8a98ab;display:inline-block;animation:cb-bl 1.2s infinite ease-in-out}
 @media (prefers-reduced-motion:reduce){.cb-dot{animation:none;opacity:.7}}
 .cb-menu button:active{background:#eaf2ff}.cb-menu button:disabled{color:#97a3b4}
-.cb-ta:focus{outline:2px solid ${XANH};outline-offset:0;background:#fff}`}</style>
-      <div style={{ width: "100%", maxWidth: 520, height: "100%", display: "flex", flexDirection: "column", background: "#e2e9f1", position: "relative", boxShadow: "0 0 40px rgba(15,26,42,.18)" }}>
+.cb-ta:focus{outline:2px solid ${XANH};outline-offset:0;background:#fff}
+.cb-side{display:none}
+.cb-q{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:#0f1a2a;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:9px 12px;cursor:pointer}
+.cb-q:hover:not(:disabled){background:#eaf2ff;border-color:#b9d3f5}.cb-q:disabled{color:#97a3b4;cursor:default}
+.cb-anh{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#e2e9f1;aspect-ratio:4/3}
+.cb-anh:disabled{opacity:.6;cursor:default}.cb-anh img{width:100%;height:100%;object-fit:cover;display:block}
+.cb-anh span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:13px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.cb-chip{font:inherit;font-size:14px;color:${XANH};background:#fff;border:1px solid #b9d3f5;border-radius:999px;padding:6px 12px;cursor:pointer}
+.cb-chip:hover:not(:disabled){background:#eaf2ff}.cb-chip:disabled{color:#97a3b4;cursor:default}
+@media (min-width:1024px){
+  .cb-co-khoi{gap:24px;padding:20px 24px;box-sizing:border-box;align-items:stretch}
+  .cb-co-khoi .cb-phone{width:430px!important;max-width:430px!important;flex:none;border-radius:30px;overflow:hidden}
+  .cb-co-khoi .cb-side{display:flex;flex-direction:column;gap:14px;width:300px;flex:none;overflow-y:auto;padding:2px}
+}
+@media (min-width:1280px){.cb-co-khoi .cb-side{width:340px}}`}</style>
+      {CHAT_PANELS && (
+        <aside className="cb-side" aria-label="Câu hỏi mẫu">
+          <TheNoi tieuDe="Câu hỏi mẫu">
+            {CHAT_PANELS.nhom.map((n) => (
+              <div key={n.ten} style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: "#5b6b80", textTransform: "uppercase", letterSpacing: 0.4, margin: "4px 2px 6px" }}>{n.ten}</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {n.cau.map((c) => (
+                    <button key={c} type="button" className="cb-q" disabled={ban} onClick={() => void gui(c)}>
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </TheNoi>
+        </aside>
+      )}
+      <div className="cb-phone" style={{ width: "100%", maxWidth: 520, height: "100%", display: "flex", flexDirection: "column", background: "#e2e9f1", position: "relative", boxShadow: "0 0 40px rgba(15,26,42,.18)" }}>
         <header style={{ flex: "none", background: "linear-gradient(90deg,#0a6cf5,#12a4f7)", color: "#fff", display: "flex", alignItems: "center", gap: 12, padding: "calc(10px + env(safe-area-inset-top)) 12px 10px 14px" }}>
           <AvatarBot kichThuoc={46} />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -216,11 +283,7 @@ export function TrangChatThu() {
           </nav>
         </header>
 
-        <main ref={khung} role="log" aria-live="polite" aria-label={`Cuộc trò chuyện với ${BRAND.name}`} style={{ flex: 1, overflowY: "auto", padding: "12px 12px 6px", display: "flex", flexDirection: "column", gap: 10, WebkitOverflowScrolling: "touch" }}>
-          <div style={{ alignSelf: "center", maxWidth: "92%", textAlign: "center", fontSize: 14, lineHeight: 1.4, color: "#3d4b5e", background: "rgba(255,255,255,.7)", borderRadius: 12, padding: "8px 12px" }}>
-            Đây là bản chat thử trợ lý, mô phỏng khung chat Zalo. Thông tin chỉ để tham khảo. Mỗi trình duyệt chat tối đa 20 tin mỗi ngày.
-          </div>
-
+        <main ref={khung} role="log" aria-live="polite" aria-label={`Cuộc trò chuyện với ${BRAND.name}`} style={{ flex: 1, overflowY: "auto", padding: "16px 12px 28px", scrollPaddingBottom: 28, display: "flex", flexDirection: "column", gap: 10, WebkitOverflowScrolling: "touch" }}>
           {tin.map((m) =>
             m.vai === "me" ? (
               <div key={m.id} style={{ display: "flex", justifyContent: "flex-end" }}>
@@ -254,6 +317,16 @@ export function TrangChatThu() {
                       )}
                       {m.gio && <span style={{ display: "block", fontSize: 12.5, color: "#6b7a8f", marginTop: 4 }}>{m.gio}</span>}
                     </div>
+                    {/* Gợi ý câu hỏi tiếp, nút xám như nút của Zalo OA; chỉ ở tin trả lời cuối. */}
+                    {m.id === idBotCuoi && !ban && goiY.length > 0 && (
+                      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                        {goiY.map((g) => (
+                          <button key={g} type="button" onClick={() => void gui(g)} style={{ font: "inherit", fontSize: 16, fontWeight: 500, color: "#fff", background: "#a3a9b1", border: 0, borderRadius: 10, padding: "11px 12px", textAlign: "center", cursor: "pointer", minHeight: 44, lineHeight: 1.3 }}>
+                            {g}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </Fragment>
@@ -295,6 +368,9 @@ export function TrangChatThu() {
             value={nhap}
             onChange={(e) => setNhap(e.target.value)}
             onKeyDown={(e) => {
+              // Bộ gõ (Telex/VNI) còn đang ghép chữ: Enter lúc này là để CHỐT chữ, không phải gửi. Gửi lúc
+              // đó thì ô nhập bị xoá trước khi bộ gõ chốt, và đoạn vừa chốt hiện lại trong ô.
+              if (e.nativeEvent.isComposing || e.keyCode === 229) return;
               if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
                 void gui(nhap);
@@ -313,6 +389,39 @@ export function TrangChatThu() {
           </button>
         </form>
       </div>
+      {CHAT_PANELS && (
+        <aside className="cb-side" aria-label="Ảnh và chuyên khoa">
+          <TheNoi tieuDe="Ảnh minh họa">
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              {CHAT_PANELS.anh.map((a) => (
+                <button key={a.url} type="button" className="cb-anh" disabled={ban} onClick={() => void gui(a.hoi)} title={a.hoi}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.url} alt={a.nhan} loading="lazy" />
+                  <span>{a.nhan}</span>
+                </button>
+              ))}
+            </div>
+          </TheNoi>
+          <TheNoi tieuDe="Chuyên khoa">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {CHAT_PANELS.chuyenKhoa.map((k) => (
+                <button key={k.ten} type="button" className="cb-chip" disabled={ban} onClick={() => void gui(k.hoi)}>
+                  {k.ten}
+                </button>
+              ))}
+            </div>
+          </TheNoi>
+        </aside>
+      )}
     </div>
+  );
+}
+
+function TheNoi({ tieuDe, children }: { tieuDe: string; children: React.ReactNode }) {
+  return (
+    <section style={{ background: "#fff", borderRadius: 16, padding: 14, boxShadow: "0 1px 2px rgba(15,26,42,.08)" }}>
+      <h2 style={{ margin: "0 0 10px", fontSize: 16, fontWeight: 700, color: "#0f1a2a" }}>{tieuDe}</h2>
+      {children}
+    </section>
   );
 }
