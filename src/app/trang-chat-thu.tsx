@@ -234,8 +234,6 @@ export function TrangChatThu() {
 .cb-side{display:none}
 .cb-q{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:#0f1a2a;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:9px 12px;cursor:pointer}
 .cb-q:hover:not(:disabled){background:#eaf2ff;border-color:#b9d3f5}.cb-q:disabled{color:#97a3b4;cursor:default}
-.cb-chip{font:inherit;font-size:14px;color:${XANH};background:#fff;border:1px solid #b9d3f5;border-radius:999px;padding:6px 12px;cursor:pointer}
-.cb-chip:hover:not(:disabled){background:#eaf2ff}.cb-chip:disabled{color:#97a3b4;cursor:default}
 @media (min-width:1024px){
   .cb-co-khoi{gap:24px;padding:20px 24px;box-sizing:border-box;align-items:stretch}
   .cb-co-khoi .cb-phone{width:430px!important;max-width:430px!important;flex:none;border-radius:30px;overflow:hidden}
@@ -386,19 +384,6 @@ export function TrangChatThu() {
           </button>
         </form>
       </div>
-      {CHAT_PANELS && (
-        <aside className="cb-side" aria-label="Chuyên khoa">
-          <TheNoi tieuDe="Chuyên khoa">
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {CHAT_PANELS.chuyenKhoa.map((k) => (
-                <button key={k.ten} type="button" className="cb-chip" disabled={ban} onClick={() => void gui(k.hoi)}>
-                  {k.ten}
-                </button>
-              ))}
-            </div>
-          </TheNoi>
-        </aside>
-      )}
     </div>
   );
 }

@@ -7,7 +7,8 @@ const { CHAT_PANELS, goiYTiep } = await import("../chat-panels.ts");
 test("brand dkna có nội dung các khối", () => {
   assert.ok(CHAT_PANELS);
   assert.equal(CHAT_PANELS.menu.length, 3);
-  assert.ok(CHAT_PANELS.chuyenKhoa.some((k) => k.ten === "Nội tổng hợp"));
+  assert.ok(CHAT_PANELS.nhom.some((n) => n.cau.length));
+  assert.ok(!("chuyenKhoa" in CHAT_PANELS));
   assert.ok(!("anh" in CHAT_PANELS));
 });
 

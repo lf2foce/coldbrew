@@ -1,5 +1,5 @@
 /**
- * Nội dung các khối BÊN NGOÀI khung chat trên màn hình rộng (câu hỏi mẫu và chuyên khoa) và
+ * Nội dung các khối BÊN NGOÀI khung chat trên màn hình rộng (câu hỏi mẫu) và
  * luật gợi ý câu hỏi tiếp sau mỗi câu trả lời (mô phỏng "gợi ý trả lời nhanh" của Zalo OA).
  *
  * Theo brand, chọn bằng NEXT_PUBLIC_CHAT_PANELS (hiện có: "dkna"). Brand không đặt biến thì không có
@@ -15,7 +15,6 @@ export type ChatPanels = {
   /** Ba nút ở thanh menu đáy khung chat. */
   menu: string[];
   nhom: NhomCauHoi[];
-  chuyenKhoa: { ten: string; hoi: string }[];
   tiep: LuatTiep[];
   macDinh: string[];
   /** Logo làm ảnh đại diện trợ lý (tệp trong public/). Trống = biểu tượng chat chung. */
@@ -51,21 +50,6 @@ const DKNA: ChatPanels = {
       ten: "Câu hỏi phổ biến",
       cau: ["Cấp cứu thì phải làm sao?", "Bệnh viện có nhận hiến máu không?", "Xem bảng giá khám ở đâu?"],
     },
-  ],
-  chuyenKhoa: [
-    { ten: "Nội tổng hợp", hoi: "Bệnh viện có khám nội tổng quát không?" },
-    { ten: "Nội tiết", hoi: "Bệnh viện có khám nội tiết không?" },
-    { ten: "Tim mạch", hoi: "Bệnh viện có khám tim mạch không?" },
-    { ten: "Hô hấp", hoi: "Bệnh viện có khám hô hấp không?" },
-    { ten: "Cơ xương khớp", hoi: "Bệnh viện có khám cơ xương khớp không?" },
-    { ten: "Chấn thương chỉnh hình", hoi: "Bệnh viện có khám chấn thương chỉnh hình không?" },
-    { ten: "Ngoại tổng hợp", hoi: "Bệnh viện có khám ngoại tổng hợp không?" },
-    { ten: "Phụ sản", hoi: "Bệnh viện có khám phụ sản và đỡ sinh không?" },
-    { ten: "Nhi", hoi: "Khám nhi ở phòng nào?" },
-    { ten: "Tai mũi họng", hoi: "Bệnh viện có khám tai mũi họng không?" },
-    { ten: "Răng hàm mặt", hoi: "Bệnh viện có khám răng hàm mặt không?" },
-    { ten: "Mắt", hoi: "Bệnh viện có khám mắt không?" },
-    { ten: "Y học cổ truyền", hoi: "Có khám y học cổ truyền, phục hồi chức năng không?" },
   ],
   tiep: [
     { tu: ["đặt lịch", "đăng ký khám", "hẹn khám"], goi: ["Tổng đài làm việc giờ nào?", "Đi khám cần mang giấy tờ gì?", "Bệnh viện có khám thứ Bảy không?"] },
