@@ -234,9 +234,6 @@ export function TrangChatThu() {
 .cb-side{display:none}
 .cb-q{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:#0f1a2a;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:9px 12px;cursor:pointer}
 .cb-q:hover:not(:disabled){background:#eaf2ff;border-color:#b9d3f5}.cb-q:disabled{color:#97a3b4;cursor:default}
-.cb-anh{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#e2e9f1;aspect-ratio:4/3}
-.cb-anh:disabled{opacity:.6;cursor:default}.cb-anh img{width:100%;height:100%;object-fit:cover;display:block}
-.cb-anh span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:13px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .cb-chip{font:inherit;font-size:14px;color:${XANH};background:#fff;border:1px solid #b9d3f5;border-radius:999px;padding:6px 12px;cursor:pointer}
 .cb-chip:hover:not(:disabled){background:#eaf2ff}.cb-chip:disabled{color:#97a3b4;cursor:default}
 @media (min-width:1024px){
@@ -390,18 +387,7 @@ export function TrangChatThu() {
         </form>
       </div>
       {CHAT_PANELS && (
-        <aside className="cb-side" aria-label="Ảnh và chuyên khoa">
-          <TheNoi tieuDe="Ảnh minh họa">
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-              {CHAT_PANELS.anh.map((a) => (
-                <button key={a.url} type="button" className="cb-anh" disabled={ban} onClick={() => void gui(a.hoi)} title={a.hoi}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.url} alt={a.nhan} loading="lazy" />
-                  <span>{a.nhan}</span>
-                </button>
-              ))}
-            </div>
-          </TheNoi>
+        <aside className="cb-side" aria-label="Chuyên khoa">
           <TheNoi tieuDe="Chuyên khoa">
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {CHAT_PANELS.chuyenKhoa.map((k) => (

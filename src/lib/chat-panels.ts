@@ -1,31 +1,26 @@
 /**
- * Nội dung các khối BÊN NGOÀI khung chat trên màn hình rộng (câu hỏi mẫu, ảnh, chuyên khoa) và
+ * Nội dung các khối BÊN NGOÀI khung chat trên màn hình rộng (câu hỏi mẫu và chuyên khoa) và
  * luật gợi ý câu hỏi tiếp sau mỗi câu trả lời (mô phỏng "gợi ý trả lời nhanh" của Zalo OA).
  *
  * Theo brand, chọn bằng NEXT_PUBLIC_CHAT_PANELS (hiện có: "dkna"). Brand không đặt biến thì không có
  * khối nào — màn hình rộng chỉ hiện khung chat ở giữa.
  *
- * Gợi ý tiếp ở đây là LUẬT THEO TỪ KHOÁ, không phải model: backend chỉ cấp gợi ý do model sinh cho
- * tài khoản đăng nhập, khoá API của app không gọi được. Luật chỉ đề xuất câu hỏi, không tự trả lời gì.
+ * Luật từ khoá dùng dự phòng khi Phê Nâu không trả gợi ý.
  */
 
 export type NhomCauHoi = { ten: string; cau: string[] };
-export type MucAnh = { nhan: string; url: string; hoi: string };
 export type LuatTiep = { tu: string[]; goi: string[] };
 
 export type ChatPanels = {
   /** Ba nút ở thanh menu đáy khung chat. */
   menu: string[];
   nhom: NhomCauHoi[];
-  anh: MucAnh[];
   chuyenKhoa: { ten: string; hoi: string }[];
   tiep: LuatTiep[];
   macDinh: string[];
   /** Logo làm ảnh đại diện trợ lý (tệp trong public/). Trống = biểu tượng chat chung. */
   logo?: string;
 };
-
-const ANH = "https://www.benhviennghean.com/cms-media/";
 
 const DKNA: ChatPanels = {
   menu: ["Làm sao để đặt lịch khám?", "Giờ khám và bảo hiểm y tế?", "Cho mình xem phòng bệnh"],
@@ -56,18 +51,6 @@ const DKNA: ChatPanels = {
       ten: "Câu hỏi phổ biến",
       cau: ["Cấp cứu thì phải làm sao?", "Bệnh viện có nhận hiến máu không?", "Xem bảng giá khám ở đâu?"],
     },
-  ],
-  anh: [
-    { nhan: "Phòng VIP", url: `${ANH}phong-vip.jpg`, hoi: "Cho mình xem phòng VIP" },
-    { nhan: "Phòng 1 giường", url: `${ANH}phong-1-giuong.jpg`, hoi: "Cho mình xem phòng 1 giường" },
-    { nhan: "Phòng 2 giường", url: `${ANH}phong-2-giuong.jpg`, hoi: "Cho mình xem phòng 2 giường" },
-    { nhan: "Phòng 8 giường", url: `${ANH}phong-8-giuong.jpg`, hoi: "Cho mình xem phòng 8 giường" },
-    { nhan: "Phòng sinh gia đình", url: `${ANH}phong-sinh.jpg`, hoi: "Cho mình xem phòng sinh gia đình" },
-    { nhan: "Khu spa sau sinh", url: `${ANH}spa.jpg`, hoi: "Cho mình xem khu spa sau sinh" },
-    { nhan: "Sảnh khám bệnh", url: `${ANH}kham-benh-cap-cuu-kbcc1.jpg`, hoi: "Cho mình xem sảnh khám bệnh" },
-    { nhan: "Khu vui chơi trẻ em", url: `${ANH}kham-benh-cap-cuu-kbcc12.jpg`, hoi: "Cho mình xem khu vui chơi trẻ em" },
-    { nhan: "Máy MRI", url: `${ANH}mri-siemens.jpg`, hoi: "Cho mình xem máy MRI" },
-    { nhan: "Phòng mổ", url: `${ANH}phong-mo-khep-kin.jpg`, hoi: "Cho mình xem phòng mổ" },
   ],
   chuyenKhoa: [
     { ten: "Nội tổng hợp", hoi: "Bệnh viện có khám nội tổng quát không?" },

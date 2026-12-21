@@ -34,7 +34,7 @@ pnpm dev                       # http://localhost:3005
 | `NEXT_PUBLIC_BRAND_ACCENT` | | Màu nhấn, mặc định `#1F4470` |
 | `NEXT_PUBLIC_PUBLIC_CHAT` | không | Mặc định BẬT mọi brand: trang chủ `/` là chat thử CÔNG KHAI giả lập Zalo (không đăng nhập, mỗi trình duyệt 20 tin/ngày, cần `PHENAU_API_KEY`), hộp thư và quản trị ở `/admin`. Đặt `0` ⇒ `/` đá thẳng sang hộp thư |
 | `NEXT_PUBLIC_CHAT_SUGGESTIONS` | không | Câu hỏi gợi ý trên trang chat thử, ngăn bằng `\|`. Trống = không hiện gợi ý |
-| `NEXT_PUBLIC_CHAT_PANELS` | không | Tên bộ nội dung trong `src/lib/chat-panels.ts` (hiện có `dkna`): màn hình ≥1024px hiện thêm khối câu hỏi mẫu, ảnh, chuyên khoa quanh khung chat; sau mỗi câu trả lời có nút gợi ý câu hỏi tiếp |
+| `NEXT_PUBLIC_CHAT_PANELS` | không | Tên bộ nội dung trong `src/lib/chat-panels.ts` (hiện có `dkna`): màn hình ≥1024px hiện thêm khối câu hỏi mẫu và chuyên khoa quanh khung chat; sau mỗi câu trả lời có nút gợi ý câu hỏi tiếp |
 | `NEXT_PUBLIC_ENABLE_CITATIONS` | không | Bật `1` để hiện nguồn trích dẫn [1][2] và danh sách tệp; mặc định `0` (TẮT, sạch chữ như Facebook/Zalo) |
 
 > **Không cần cấu hình URL nào.** Mọi route server ghép đường qua `lib/backend.ts`:
