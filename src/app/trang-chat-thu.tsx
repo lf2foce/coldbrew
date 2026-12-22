@@ -240,10 +240,6 @@ export function TrangChatThu() {
 .cb-menu button:active{background:#eaf2ff}.cb-menu button:disabled{color:#97a3b4}
 .cb-ta:focus{outline:2px solid ${XANH};outline-offset:0;background:#fff}
 .cb-side{display:none}
-.cb-faq{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
-.cb-faq button{max-width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.3;color:#116136;background:#f6fffa;border:1px solid #a5ccba;border-radius:18px;padding:8px 12px;min-height:44px;cursor:pointer}
-.cb-faq button:hover{background:#e4f5eb}
-.cb-faq button:focus-visible{outline:2px solid #1e7a46;outline-offset:2px}
 .cb-q{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:#0f1a2a;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:9px 12px;cursor:pointer}
 .cb-q:hover:not(:disabled){background:#eaf2ff;border-color:#b9d3f5}.cb-q:disabled{color:#97a3b4;cursor:default}
 @media (min-width:1024px){
@@ -330,16 +326,6 @@ export function TrangChatThu() {
                       )}
                       {m.gio && <span style={{ display: "block", fontSize: 12.5, color: "#6b7a8f", marginTop: 4 }}>{m.gio}</span>}
                     </div>
-                    {m.id === 0 && tin.length === 1 && CHAT_PANELS?.cauHoiThuongGap && (
-                      <section className="cb-faq" aria-label="Câu hỏi thường gặp">
-                        <div style={{ fontSize: 13, fontWeight: 600, color: "#405569" }}>Câu hỏi thường gặp</div>
-                        {CHAT_PANELS.cauHoiThuongGap.map((cauHoi) => (
-                          <button key={cauHoi} type="button" disabled={ban} onClick={() => void gui(cauHoi)}>
-                            {cauHoi}
-                          </button>
-                        ))}
-                      </section>
-                    )}
                     {/* Gợi ý câu hỏi tiếp, nút xám như nút của Zalo OA; chỉ ở tin trả lời cuối. */}
                     {m.id === idBotCuoi && !ban && goiY.length > 0 && (
                       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

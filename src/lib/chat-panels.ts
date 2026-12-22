@@ -13,7 +13,6 @@ export type LuatTiep = { tu: string[]; goi: string[] };
 
 export type ChatPanels = {
   loiChao?: string;
-  cauHoiThuongGap?: string[];
   tenDayDu?: string;
   /** Ba nút ở thanh menu đáy khung chat. */
   menu: string[];
@@ -28,14 +27,6 @@ const DKNA: ChatPanels = {
   tenDayDu: "Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2",
   loiChao: "Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2 kính chào Quý khách! Em là trợ lý ảo của Bệnh viện. Em có thể giúp Quý khách đặt lịch khám, tra cứu giờ khám và tìm hiểu về bảo hiểm y tế. Quý khách cứ nhắn câu hỏi hoặc chọn một gợi ý bên dưới ạ.",
   menu: ["Làm sao để đặt lịch khám?", "Giờ khám và bảo hiểm y tế?", "Cho mình xem phòng bệnh"],
-  cauHoiThuongGap: [
-    "Bệnh viện ở đâu?",
-    "Giá khám và giá dịch vụ là bao nhiêu?",
-    "Bệnh viện làm việc vào thời gian nào?",
-    "Bệnh viện có những gói sinh nào?",
-    "Bệnh viện có khám thứ Bảy, Chủ nhật không?",
-    "Tôi muốn đặt lịch khám vào ngày mai.",
-  ],
   nhom: [
     {
       ten: "Đặt lịch & liên hệ",
