@@ -122,7 +122,8 @@ export function TrangChatThu() {
   const [loi, setLoi] = useState("");
   const [goiY, setGoiY] = useState<string[]>([]);
   const lichSu = useRef<{ from_me: boolean; text: string }[]>([]);
-  const convId = useRef("");
+  // Mỗi lần tải trang là MỘT phiên: backend nối mạch hội thoại theo mã này (kênh web công khai).
+  const phienId = useRef("");
   const thietBi = useRef("");
   const khung = useRef<HTMLElement>(null);
   const demId = useRef(1);
@@ -179,8 +180,7 @@ export function TrangChatThu() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: chu,
-            device_id: thietBi.current || layMaThietBi(),
-            ...(convId.current ? { conversation_id: convId.current } : {}),
+            session_id: phienId.current || (phienId.current = maNgauNhien()),
           }),
         });
         if (!res.ok || !res.body) {
@@ -205,8 +205,6 @@ export function TrangChatThu() {
                 acc += String(ev.content ?? "");
                 const { anh, chu: c } = tachAnh(acc);
                 setTin((p) => p.map((m) => (m.id === idBot ? { ...m, chu: boMoiDauTrichDan(c), anh } : m)));
-              } else if (ev.type === "conversation" && typeof ev.conversation_id === "string") {
-                convId.current = ev.conversation_id;
               }
             } catch {
               /* dòng hỏng: bỏ qua, đừng làm đứt cả luồng */

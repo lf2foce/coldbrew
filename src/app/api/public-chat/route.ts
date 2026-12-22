@@ -1,10 +1,14 @@
 /**
- * Chat thử CÔNG KHAI cho trang chủ (mặc định bật, tắt bằng NEXT_PUBLIC_PUBLIC_CHAT=0). Không cần đăng nhập, nên:
+ * Chat thử CÔNG KHAI cho trang chủ. Đi qua kênh WEB CÔNG KHAI của backend (`/v1/public/agents/{id}/chat`):
+ * hội thoại mang kênh `web_public`, nên ở trang quản trị nó tách khỏi chat thử nội bộ của nhân viên
+ * (kênh `web`) và hiện thành chip riêng. Không cần khoá API — backend tự giới hạn tần suất.
+ *
  *  - agent cố định theo build (NEXT_PUBLIC_AGENT_ID), KHÔNG nhận agent từ request;
- *  - thân gửi sang backend chỉ gồm `message` (≤500 ký tự) và `conversation_id` (UUID);
- *  - có giới hạn theo phút/IP, ngày/IP, ngày/trình duyệt và cả hệ thống (xem lib/gioi-han.ts);
- *  - khoá API (PHENAU_API_KEY) ở lại server, dùng đường /chat của dashboard như chat thử trong hộp thư
- *    (khách thật không thấy các phiên này).
+ *  - thân gửi sang backend chỉ gồm `message` (≤500 ký tự); mạch hội thoại giữ bằng `session_id` do
+ *    trình duyệt sinh mỗi lần tải trang;
+ *  - gửi kèm IP khách (`x-vercel-forwarded-for`) để backend đếm theo TỪNG khách; nếu không thì mọi khách
+ *    dùng chung IP của máy chủ Coldbrew và chung một xô giới hạn;
+ *  - ở đây chỉ còn một trần chống bão rất rộng, không giới hạn số tin mỗi ngày.
  * Stream bằng node:http, cùng lý do với api/chat/[agentId]: fetch() của Node đệm phản hồi.
  */
 import { NextRequest, NextResponse } from "next/server";
@@ -17,10 +21,8 @@ import { makeLimiter } from "@/lib/gioi-han";
 import { cungNguonGoc } from "@/lib/session";
 
 const allow = makeLimiter();
-const NGAY = 86_400_000;
 const MAX_KY_TU = 500;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const THIET_BI = /^[A-Za-z0-9]{16,40}$/;
+const PHIEN = /^[A-Za-z0-9_-]{8,64}$/;
 
 function text(msg: string, status: number) {
   return new NextResponse(msg, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
@@ -37,34 +39,27 @@ export async function POST(request: NextRequest) {
   if (!cungNguonGoc(request)) return text("Nguồn gốc không hợp lệ", 403);
 
   const agentId = process.env.NEXT_PUBLIC_AGENT_ID || "";
-  const credential = process.env.PHENAU_API_KEY || "";
-  if (!agentId || !credential) return text("Trang chat thử chưa được cấu hình khóa kết nối.", 503);
+  if (!agentId) return text("Trang chat thử chưa được cấu hình.", 503);
 
-  let thanDen: { message?: unknown; conversation_id?: unknown; device_id?: unknown };
+  let thanDen: { message?: unknown; session_id?: unknown };
   try {
     thanDen = await request.json();
   } catch {
     return text("Yêu cầu không hợp lệ", 400);
   }
   const message = typeof thanDen.message === "string" ? thanDen.message.trim() : "";
-  const conv = typeof thanDen.conversation_id === "string" ? thanDen.conversation_id : "";
-  const thietBi = typeof thanDen.device_id === "string" ? thanDen.device_id : "";
+  const phien = typeof thanDen.session_id === "string" ? thanDen.session_id : "";
   if (!message || message.length > MAX_KY_TU) return text(`Tin nhắn cần từ 1 đến ${MAX_KY_TU} ký tự`, 400);
-  if (conv && !UUID.test(conv)) return text("Yêu cầu không hợp lệ", 400);
-  if (!THIET_BI.test(thietBi)) return text("Yêu cầu không hợp lệ", 400);
+  if (!PHIEN.test(phien)) return text("Yêu cầu không hợp lệ", 400);
 
   const ip = ipKhach(request);
-  const duoc =
-    allow(`ip-phut:${ip}`, 12, 60_000) &&
-    allow(`ip-ngay:${ip}`, 200, NGAY) &&
-    allow(`may:${thietBi}`, 20, NGAY) &&
-    allow("tat-ca", 2000, NGAY);
-  if (!duoc) {
-    return text("Bản chat thử giới hạn số tin mỗi ngày. Quý khách vui lòng quay lại sau.", 429);
+  // Chỉ chặn vòng lặp/bão: 60 tin mỗi phút mỗi IP. Không giới hạn theo ngày.
+  if (!allow(`ip-phut:${ip}`, 60, 60_000)) {
+    return text("Quý khách nhắn hơi nhanh, vui lòng chờ một chút rồi nhắn tiếp.", 429);
   }
 
-  const body = Buffer.from(JSON.stringify(conv ? { message, conversation_id: conv } : { message }));
-  const url = new URL(backendApiUrl(`/v1/agents/${encodeURIComponent(agentId)}/chat`));
+  const body = Buffer.from(JSON.stringify({ message }));
+  const url = new URL(backendApiUrl(`/v1/public/agents/${encodeURIComponent(agentId)}/chat`) + `?session_id=${encodeURIComponent(phien)}`);
 
   return await new Promise<NextResponse>((resolve) => {
     const transport = url.protocol === "https:" ? https : http;
@@ -76,7 +71,7 @@ export async function POST(request: NextRequest) {
           "Content-Type": "application/json",
           "Content-Length": String(body.byteLength),
           Accept: "text/event-stream",
-          Authorization: `Bearer ${credential}`,
+          "x-vercel-forwarded-for": ip,
         },
       },
       (proxyRes) => {
@@ -85,7 +80,11 @@ export async function POST(request: NextRequest) {
           // Không trả thân lỗi của backend ra trình duyệt công khai.
           proxyRes.resume();
           console.error("public-chat: backend trả", status);
-          resolve(text("Trợ lý đang bận, Quý khách vui lòng thử lại sau ít phút.", 502));
+          resolve(
+            status === 429
+              ? text("Quý khách nhắn hơi nhanh, vui lòng chờ ít phút rồi nhắn tiếp.", 429)
+              : text("Trợ lý đang bận, Quý khách vui lòng thử lại sau ít phút.", 502),
+          );
           return;
         }
         const stream = new ReadableStream({

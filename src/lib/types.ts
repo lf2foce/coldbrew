@@ -1,3 +1,4 @@
+import { CHAT_PANELS } from "./chat-panels.ts";
 /**
  * Kiểu dữ liệu KHỚP phản hồi backend (bảng hợp đồng trong README).
  * Để riêng khỏi `mock.ts` vì dữ liệu thật cũng dùng chung — mock chỉ là một
@@ -34,7 +35,8 @@ export const NHAN_NGUON: Record<string, string> = {
   telegram: "Telegram",
   phechat: "PheChat",
   web: "Chat",
-  web_public: "Web public",
+  // Chat từ trang chủ của chính app này đi qua kênh web công khai; brand đặt nhãn riêng (vd "Homepage").
+  web_public: CHAT_PANELS?.nhanHomepage ?? "Web public",
   external_api: "API ngoài",
 };
 

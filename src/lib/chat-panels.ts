@@ -13,6 +13,8 @@ export type LuatTiep = { tu: string[]; goi: string[] };
 
 export type ChatPanels = {
   loiChao?: string;
+  /** Nhãn của kênh web công khai (chat từ trang chủ) trong hộp thư quản trị. Mặc định "Web public". */
+  nhanHomepage?: string;
   tenDayDu?: string;
   /** Ba nút ở thanh menu đáy khung chat. */
   menu: string[];
@@ -25,6 +27,7 @@ export type ChatPanels = {
 
 const DKNA: ChatPanels = {
   tenDayDu: "Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2",
+  nhanHomepage: "Homepage",
   loiChao: "Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2 kính chào Quý khách! Em là trợ lý ảo của Bệnh viện. Em có thể giúp Quý khách đặt lịch khám, tra cứu giờ khám và tìm hiểu về bảo hiểm y tế. Quý khách cứ nhắn câu hỏi hoặc chọn một gợi ý bên dưới ạ.",
   menu: ["Làm sao để đặt lịch khám?", "Giờ khám và bảo hiểm y tế?", "Cho mình xem phòng bệnh"],
   nhom: [
