@@ -200,3 +200,10 @@ test("xoaDauTrichDan KHÔNG xoá ngoặc vuông chứa chữ", () => {
   assert.equal(xoaDauTrichDan("Giá [tham khảo] là 500k.", NGUON), "Giá [tham khảo] là 500k.");
   assert.equal(xoaDauTrichDan("Mục [A-1] trong bảng.", NGUON), "Mục [A-1] trong bảng.");
 });
+
+test("boMoiDauTrichDan: bỏ [n], [n, m] và marker còn dở, giữ nguyên chữ", async () => {
+  const { boMoiDauTrichDan } = await import("../trich-dan.ts");
+  assert.equal(boMoiDauTrichDan("Dạ, bệnh viện khám thứ Bảy [1][2]. Cảm ơn Quý khách! [3, 4]"), "Dạ, bệnh viện khám thứ Bảy. Cảm ơn Quý khách!");
+  assert.equal(boMoiDauTrichDan("Dạ, phòng 157 [1"), "Dạ, phòng 157");
+  assert.equal(boMoiDauTrichDan("Dạ, phòng 157 (khám nội) ạ."), "Dạ, phòng 157 (khám nội) ạ.");
+});

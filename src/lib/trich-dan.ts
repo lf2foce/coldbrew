@@ -27,6 +27,18 @@ import type { Citation } from "./types";
  * lớn có nguồn thứ 100 trở đi là mất chip. */
 export const RE_TRICH_DAN = /\[(\d+(?:\s*,\s*\d+)*)\]/g;
 
+/** Bỏ MỌI marker trích dẫn `[1]`, `[1, 2]` (và marker còn dở lúc đang stream: `[1`, `[1,`).
+ *
+ * Dùng cho trang chat thử CÔNG KHAI, nơi người đọc là khách giả lập chứ không phải nhân viên: khách
+ * không có panel nguồn nên chữ `[1]` chỉ là rác. Khác `xoaDauTrichDan` (chỉ xoá số khớp nguồn thật), ở đây
+ * không có danh sách nguồn để đối chiếu — chấp nhận mất một `[12]` do trợ lý tự viết, vì câu trả lời
+ * cho khách không dùng ngoặc vuông kiểu đó. */
+export function boMoiDauTrichDan(content: string): string {
+  return content
+    .replace(/[ \t]*\[\d+(?:\s*,\s*\d+)*\]/g, "")
+    .replace(/[ \t]*\[\d+(?:\s*,\s*\d*)*$/, "");
+}
+
 /** Xoá các marker trích dẫn [1], [1, 2] khỏi văn bản khi tính năng trích dẫn bị tắt.
  *  CHỈ xoá khi số trong ngoặc khớp với một citation thật của trợ lý.
  *  Số do khách/nhân viên gõ (hoặc không khớp nguồn nào như mã phòng [102], mã đơn [12])

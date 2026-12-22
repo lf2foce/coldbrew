@@ -5,6 +5,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { BRAND, CHAT_SUGGESTIONS } from "@/lib/brand";
 import { CHAT_PANELS, goiYTiep } from "@/lib/chat-panels";
 import { tachAnh } from "@/lib/send-images";
+import { boMoiDauTrichDan } from "@/lib/trich-dan";
 
 /**
  * Trang chat thử CÔNG KHAI giả lập khung chat Zalo OA — trang chủ mọi brand (tắt bằng
@@ -203,7 +204,7 @@ export function TrangChatThu() {
               if (ev.type === "delta") {
                 acc += String(ev.content ?? "");
                 const { anh, chu: c } = tachAnh(acc);
-                setTin((p) => p.map((m) => (m.id === idBot ? { ...m, chu: c, anh } : m)));
+                setTin((p) => p.map((m) => (m.id === idBot ? { ...m, chu: boMoiDauTrichDan(c), anh } : m)));
               } else if (ev.type === "conversation" && typeof ev.conversation_id === "string") {
                 convId.current = ev.conversation_id;
               }
@@ -214,8 +215,8 @@ export function TrangChatThu() {
         }
         if (!acc.trim()) throw new Error("Trợ lý chưa trả lời được, Quý khách vui lòng hỏi lại.");
         setTin((p) => p.map((m) => (m.id === idBot ? { ...m, gio: gioPhut() } : m)));
-        lichSu.current.push({ from_me: false, text: tachAnh(acc).chu });
-        void layGoiY(chu, tachAnh(acc).chu);
+        lichSu.current.push({ from_me: false, text: boMoiDauTrichDan(tachAnh(acc).chu) });
+        void layGoiY(chu, boMoiDauTrichDan(tachAnh(acc).chu));
       } catch (e) {
         // Bỏ bong bóng rỗng, báo lỗi thành dòng đỏ ở giữa như bản UN Women.
         setTin((p) => p.filter((m) => m.id !== idBot));
