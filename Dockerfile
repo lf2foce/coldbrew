@@ -77,6 +77,9 @@ ENV NEXT_PUBLIC_AGENT_ID=$NEXT_PUBLIC_AGENT_ID \
 # Trần heap để một lần build phình RAM không kéo theo cả máy.
 ENV NODE_OPTIONS=--max-old-space-size=2048
 
+# Chỉ đóng gói video hướng dẫn cho bản bệnh viện.
+RUN if [ "$NEXT_PUBLIC_CHAT_PANELS" != "dkna" ]; then rm -rf public/dkna-demo; fi
+
 # Chạy test + typecheck TRƯỚC khi build: ảnh không dựng được từ cây code đang đỏ.
 RUN pnpm test && pnpm typecheck && pnpm build
 
