@@ -270,13 +270,19 @@ export function TrangChatThu() {
           <AvatarBot kichThuoc={46} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: 18, lineHeight: 1.2, display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{BRAND.name}</span>
+              <span style={CHAT_PANELS?.tenDayDu
+                ? { fontSize: 15, textWrap: "balance" }
+                : { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {CHAT_PANELS?.tenDayDu ?? BRAND.name}
+              </span>
               <svg width="20" height="20" viewBox="0 0 20 20" aria-label="Tài khoản chính thức" style={{ flex: "none" }}>
                 <circle cx="10" cy="10" r="10" fill="#ffa000" />
                 <path d="m5.6 10.4 2.9 2.9 5.9-6.2" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <div style={{ fontSize: 14, opacity: 0.92, whiteSpace: "nowrap" }}>{CHAT_PANELS?.phuDe ?? "Official Account"}</div>
+            {!CHAT_PANELS?.tenDayDu && (
+              <div style={{ fontSize: 14, opacity: 0.92, whiteSpace: "nowrap" }}>Official Account</div>
+            )}
           </div>
           <nav style={{ display: "flex", gap: 6, flex: "none" }} aria-label="Liên kết">
             <a href="/admin" style={{ color: "#fff", borderRadius: 999, padding: "6px 11px", fontSize: 14, fontWeight: 600, lineHeight: 1.2, background: "rgba(255,255,255,.18)", border: "1px solid rgba(255,255,255,.45)", whiteSpace: "nowrap", textDecoration: "none" }}>

@@ -43,7 +43,7 @@ export function SignInClient({
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-4">
-      <h1 className="text-xl font-semibold" style={{ color: BRAND.accent }}>{BRAND.name}</h1>
+      <h1 className="max-w-sm text-center text-xl font-semibold text-balance" style={{ color: BRAND.accent }}>{BRAND.name}</h1>
       {thongBao && (
         <p role="alert" className="w-full max-w-sm rounded-lg border px-3 py-2 text-[13px]" style={{ borderColor: "var(--wa-border)", color: "#c0392b" }}>
           {thongBao}

@@ -67,9 +67,9 @@ jobs:
           # đổi sang tên miền của bệnh viện thì sửa `site` ở đây + thêm domain trong Dokploy.
           # Đăng nhập mật khẩu dùng chung (APP_USERNAME/APP_PASSWORD/SESSION_SECRET/PHENAU_API_KEY là env runtime trong Dokploy).
           - brand: dkna
-            site: https://coldbrew-dkna.103-195-238-166.sslip.io
+            site: https://benhviennghean.103-195-238-166.sslip.io
             agent_id: aca9e751-1802-4c8b-8acd-76e75e8c7933
-            brand_name: BV HNĐK Nghệ An
+            brand_name: Bệnh viện Hữu nghị Đa khoa Nghệ An - Giai đoạn 2
             accent: "#1E7A46"
             enable_deal_revenue: ""
             enable_insight_report: ""
