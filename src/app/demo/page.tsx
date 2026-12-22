@@ -22,7 +22,7 @@ export default function Demo() {
           <a href="/" className="shrink-0 text-sm font-semibold text-blue-700 hover:underline">Chat thử →</a>
         </header>
         <h1 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">Từ tin nhắn đến lịch khám</h1>
-        <p className="mb-5 mt-1 text-sm text-slate-600">57 giây · Tình huống minh họa với dữ liệu mẫu</p>
+        <p className="mb-5 mt-1 text-sm text-slate-600">1 phút 07 giây · Hai tình huống minh họa với dữ liệu mẫu</p>
         <DemoPlayer />
       </div>
     </main>
