@@ -240,12 +240,13 @@ export function TrangChatThu() {
 .cb-menu button:active{background:#eaf2ff}.cb-menu button:disabled{color:#97a3b4}
 .cb-ta:focus{outline:2px solid ${XANH};outline-offset:0;background:#fff}
 .cb-side{display:none}
+.cb-cuon{scrollbar-width:thin;scrollbar-color:#c5d1e0 transparent}
 .cb-q{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:#0f1a2a;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:9px 12px;cursor:pointer}
 .cb-q:hover:not(:disabled){background:#eaf2ff;border-color:#b9d3f5}.cb-q:disabled{color:#97a3b4;cursor:default}
 @media (min-width:1024px){
   .cb-co-khoi{gap:24px;padding:20px 24px;box-sizing:border-box;align-items:stretch}
   .cb-co-khoi .cb-phone{width:430px!important;max-width:430px!important;flex:none;border-radius:30px;overflow:hidden}
-  .cb-co-khoi .cb-side{display:flex;flex-direction:column;gap:14px;width:300px;flex:none;overflow-y:auto;padding:2px}
+  .cb-co-khoi .cb-side{display:flex;flex-direction:column;gap:14px;width:300px;flex:none;overflow:hidden;padding:2px}
 }
 @media (min-width:1280px){.cb-co-khoi .cb-side{width:340px}}`}</style>
       {CHAT_PANELS && (
@@ -403,10 +404,13 @@ export function TrangChatThu() {
 }
 
 function TheNoi({ tieuDe, children }: { tieuDe: string; children: React.ReactNode }) {
+  // Thẻ bo tròn cao tối đa bằng cột; tiêu đề đứng yên, phần danh sách cuộn BÊN TRONG thẻ.
   return (
-    <section style={{ background: "#fff", borderRadius: 16, padding: 14, boxShadow: "0 1px 2px rgba(15,26,42,.08)" }}>
-      <h2 style={{ margin: "0 0 10px", fontSize: 16, fontWeight: 700, color: "#0f1a2a" }}>{tieuDe}</h2>
-      {children}
+    <section style={{ background: "#fff", borderRadius: 16, boxShadow: "0 1px 2px rgba(15,26,42,.08)", display: "flex", flexDirection: "column", minHeight: 0, maxHeight: "100%", overflow: "hidden" }}>
+      <h2 style={{ margin: 0, padding: "14px 14px 10px", fontSize: 16, fontWeight: 700, color: "#0f1a2a", flex: "none" }}>{tieuDe}</h2>
+      <div className="cb-cuon" style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", padding: "0 14px 14px" }}>
+        {children}
+      </div>
     </section>
   );
 }
