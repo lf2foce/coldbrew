@@ -17,7 +17,7 @@ import {
   nguonCanHoi,
   type GhiTay,
 } from "../hop-thu.ts";
-import type { Conversation } from "../types.ts";
+import { NHAN_NGUON, type Conversation } from "../types.ts";
 
 const FACETS = [
   { platform: "external_api", count: 3324 },
@@ -56,7 +56,7 @@ test("Facebook đứng đầu, API ngoài xuống cuối", () => {
   assert.deepEqual(nhan, [
     "Facebook 12001",
     "Zalo 900",
-    "Web public 12",
+    `${NHAN_NGUON.web_public} 12`,
     "Chưa đọc",
     "Tất cả",
     "Nội bộ test",
@@ -94,7 +94,7 @@ test("Facebook đứng đầu KỂ CẢ khi ít hội thoại hơn kênh khác",
   assert.deepEqual(dungChip(it, "khach").map(([, l]) => l), [
     "Facebook 7",
     "Zalo 5000",
-    "Web public 300",
+    `${NHAN_NGUON.web_public} 300`,
     "Chưa đọc",
     "Tất cả",
     "Nội bộ test",
